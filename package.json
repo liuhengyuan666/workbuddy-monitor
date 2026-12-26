@@ -1,0 +1,15 @@
+{
+  "name": "workbuddy-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local read-only realtime observability dashboard for WorkBuddy MCP tasks and CLI sessions.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "start:open": "node server.mjs --open",
+    "test": "node --test parser.test.mjs"
+  }
+}

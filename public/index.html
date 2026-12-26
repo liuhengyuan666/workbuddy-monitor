@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WorkBuddy Monitor · 本地只读实时观测看板</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">W</div>
+          <div class="brand-text">
+            <h1>WorkBuddy Monitor</h1>
+            <span class="badge badge-readonly" title="仅绑定本机回环地址，绝不写入数据库、日志或凭据文件">严格只读 · 127.0.0.1</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <div id="sse-indicator" class="sse-pill sse-connecting" title="SSE 实时增量推送状态">
+            <span class="dot"></span>
+            <span class="label">连接实时流...</span>
+          </div>
+          <button id="btn-refresh" class="icon-btn" type="button" title="立即刷新">
+            刷新
+          </button>
+          <button id="btn-theme" class="icon-btn" type="button" title="切换暗色/浅色主题">
+            浅色模式
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="sidebar-tabs" role="tablist">
+            <button id="tab-mcp" class="tab-btn active" role="tab" aria-selected="true" type="button">
+              MCP 任务 <span id="count-mcp" class="tab-count">0</span>
+            </button>
+            <button id="tab-sessions" class="tab-btn" role="tab" aria-selected="false" type="button">
+              本地会话 <span id="count-sessions" class="tab-count">0</span>
+            </button>
+          </div>
+
+          <div class="sidebar-controls">
+            <div class="search-box">
+              <input
+                id="search-input"
+                type="search"
+                placeholder="搜索 taskId、目录、模型或提示词..."
+                autocomplete="off"
+              />
+            </div>
+            <div id="filter-bar" class="filter-bar" role="group" aria-label="状态筛选">
+              <button class="filter-chip active" data-filter="all" type="button">全部</button>
+              <button class="filter-chip" data-filter="running" type="button">运行中</button>
+              <button class="filter-chip" data-filter="pending" type="button">待审批</button>
+              <button class="filter-chip" data-filter="awaiting_review" type="button">待验收</button>
+              <button class="filter-chip" data-filter="completed" type="button">已完成</button>
+              <button class="filter-chip" data-filter="failed" type="button">失败</button>
+            </div>
+            <div id="session-source-bar" class="filter-bar hidden" role="group" aria-label="来源筛选">
+              <button class="filter-chip active" data-source="all" type="button">全部来源</button>
+              <button class="filter-chip" data-source="codebuddy-cli" type="button">CodeBuddy CLI</button>
+              <button class="filter-chip" data-source="workbuddy-desktop" type="button">WorkBuddy 桌面端</button>
+            </div>
+          </div>
+
+          <div id="task-list" class="task-list" aria-live="polite">
+            <div class="list-empty">正在加载本机任务...</div>
+          </div>
+        </aside>
+
+        <main class="detail-pane">
+          <div id="detail-empty" class="detail-empty">
+            <div class="empty-icon">◈</div>
+            <h2>选择一个任务或会话查看实时轨迹</h2>
+            <p>左侧实时监听 <code>tasks.json</code> 与 <code>.jsonl</code> 会话日志，展示派活提示词、思考过程、工具输入输出配对与 Token 缓存命中率。</p>
+          </div>
+
+          <div id="detail-view" class="detail-view hidden">
+            <section id="summary-bar" class="summary-bar"></section>
+            <div id="timeline-scroll" class="timeline-scroll">
+              <div id="timeline" class="timeline"></div>
+            </div>
+            <button id="btn-scroll-bottom" class="scroll-bottom-btn hidden" type="button">
+              ↓ 回到最新位置（恢复自动吸底）
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
